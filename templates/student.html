@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Student | Student Course Portal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Student Information</h2>
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <td>{{ student.name }}</td>
+        </tr>
+        <tr>
+            <th>Roll Number</th>
+            <td>{{ student.roll_number }}</td>
+        </tr>
+        <tr>
+            <th>Semester</th>
+            <td>{{ student.semester }}</td>
+        </tr>
+        <tr>
+            <th>Branch</th>
+            <td>{{ student.branch }}</td>
+        </tr>
+    </table>
+
+    <h2>Registered Courses</h2>
+
+    {% if courses %}
+        <ul class="course-list">
+            {% for course in courses %}
+                <li>{{ course }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="warning">
+            No courses are registered by this student.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

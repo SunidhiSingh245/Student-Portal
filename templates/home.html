@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | Student Course Portal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Welcome to the Student Course Portal</h2>
+    <p>
+        This portal provides information about the college,
+        students and registered courses.
+    </p>
+
+    <h3>Portal Information</h3>
+    <p>Current date and time:
+        <strong>{{ current_time|date:"d M Y, h:i A" }}</strong>
+    </p>
+
+    <h3>Registered Courses</h3>
+    <p>Total registered courses: {{ total_courses }}</p>
+
+    {% if total_courses > 0 %}
+        <p class="success">
+            You have registered for {{ total_courses }} courses.
+        </p>
+    {% else %}
+        <p class="warning">
+            No courses are currently registered.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}
